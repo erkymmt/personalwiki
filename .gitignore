@@ -13,5 +13,11 @@ Thumbs.db
 .env.*
 *.local
 
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+
 # Large binaries (uncomment if you track selectively)
 # *.pdf
