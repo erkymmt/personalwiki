@@ -20,7 +20,7 @@ This repository is a **Karpathy-style file-based LLM Wiki system**, not a conven
 - **`wiki/`** — **AI-maintained** compiled knowledge (summaries, concepts, entities, syntheses, queries, maintenance).
 - **`outputs/`** — Optional derived artifacts; not the canonical knowledge layer.
 - **`outputs/markitdown/`** — Optional MarkItDown output mirroring `raw/` paths; read for easier extraction; cite **`raw/`** as canonical for originals.
-- **Multiple PCs:** This repo may live in **Dropbox** and use **Git** (optionally with a **private remote**). Sync Dropbox before editing on another machine; use **`git pull` / commit / push`** as your workflow requires (see README).
+- **Multiple PCs:** This repo may live in **Dropbox** and use **Git** (optionally with a **private remote**). Sync Dropbox before editing on another machine; use `git pull` / commit / push as your workflow requires (see README).
 
 ## Human vs AI
 
