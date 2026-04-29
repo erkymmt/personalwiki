@@ -1,0 +1,17 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*~
+.idea/
+.vscode/
+
+# Optional local tooling (phase 2+)
+.env
+.env.*
+*.local
+
+# Large binaries (uncomment if you track selectively)
+# *.pdf

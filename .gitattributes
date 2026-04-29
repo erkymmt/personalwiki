@@ -1,0 +1,6 @@
+# Stable text across macOS / Windows / Linux clones
+* text=auto
+
+# Markdown は常にLFで扱う（競合や差分が読みやすい）
+*.md text eol=lf
+*.mdc text eol=lf

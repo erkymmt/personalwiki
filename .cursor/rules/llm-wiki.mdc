@@ -1,0 +1,56 @@
+---
+description: LLM Wiki — AI-maintained wiki layer; AGENTS.md is canonical; raw/ is immutable for the AI.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# LLM Wiki repository (not a hand-written docs site)
+
+This repository is a **Karpathy-style file-based LLM Wiki system**, not a conventional human-authored documentation site.
+
+## Priority
+
+1. Read **`AGENTS.md`** at the start of substantive work (ingest, query, lint, wiki structure).
+2. Treat **`AGENTS.md`** as the canonical schema for workflows, page types, and invariants.
+
+## Layers
+
+- **`raw/`** — Immutable **source of truth** from the AI’s perspective. **Do not** create, edit, move, or delete files here unless the human explicitly asks for a one-off exception (default: **never**).
+- **`wiki/`** — **AI-maintained** compiled knowledge (summaries, concepts, entities, syntheses, queries, maintenance).
+- **`outputs/`** — Optional derived artifacts; not the canonical knowledge layer.
+- **`outputs/markitdown/`** — Optional MarkItDown output mirroring `raw/` paths; read for easier extraction; cite **`raw/`** as canonical for originals.
+- **Multiple PCs:** This repo may live in **Dropbox** and use **Git** (optionally with a **private remote**). Sync Dropbox before editing on another machine; use **`git pull` / commit / push`** as your workflow requires (see README).
+
+## Human vs AI
+
+- Do **not** assume the human will hand-fill `wiki/`. The **primary author** of `wiki/` is the AI; the human curates `raw/` and reviews.
+- Encourage **minimal local edits** and stable paths over large rewrites.
+
+## MarkItDown (optional, chat-driven)
+
+- When the human asks to **convert a file for readability** (MarkItDown / “派生 MD”), **run** `pip install -r scripts/requirements-markitdown.txt` if imports fail, then `python scripts/convert_with_markitdown.py <path>` from the repo root. **Never** modify `raw/`. Output goes to `outputs/markitdown/`.
+- This is a normal **agent tool/shell** task — the human should not need the terminal unless they prefer manual runs.
+
+## Core workflows
+
+- **Ingest** — Read `raw/`, update `wiki/sources/` and related pages, refresh `wiki/index.md`, append `wiki/log.md`.
+- **Query** — Start from `wiki/index.md` and linked pages; touch `raw/` only when needed; cite sources; file high-value results into `wiki/queries/` or `wiki/syntheses/`.
+- **Lint** — Check contradictions, staleness, orphans, duplicates, weak grounding; record in `wiki/maintenance/`, append `wiki/log.md`.
+- **Index / log** — Keep `wiki/index.md` a true content map; keep `wiki/log.md` append-only with the format defined in `wiki/log.md`.
+
+## Epistemic rules
+
+- Ground **important claims** in `wiki/sources/` and/or `raw/` paths.
+- Keep **facts**, **inferences**, and **open questions** visually and structurally separate.
+- Surface **conflicts** between sources instead of smoothing them over.
+
+## Changes
+
+- For significant updates, list **changed files** clearly for the human.
+- Prefer **small, targeted edits** over wholesale file replacement.
+
+## Phase 1
+
+- **Do not** introduce vector databases, embeddings, SQL databases, or cloud backends for this workflow unless the human explicitly scopes a later phase.
+- Prefer **workflow clarity** over UI, static site generators, or heavy automation as the center of gravity.

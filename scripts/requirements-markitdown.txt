@@ -1,0 +1,5 @@
+# Optional: convert PDF/Office/etc. to Markdown for easier ingest (see scripts/README.md).
+# Install: pip install -r scripts/requirements-markitdown.txt
+#
+# Pin major version loosely — adjust if your environment requires stricter pins.
+markitdown[all]>=0.1.0
